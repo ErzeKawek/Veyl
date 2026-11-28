@@ -12,6 +12,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
@@ -139,6 +140,11 @@ public class UnifiedRegistry {
 
     public static <E extends MobEffect> Holder<MobEffect> registerEffect(String modid, String name, E effect) {
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Identifier.fromNamespaceAndPath(modid, name), effect);
+    }
+
+    private static ResourceKey<Biome> registerBiome(String modid, String name) {
+        ResourceKey<Biome> key = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(modid, name));
+        return key;
     }
 
     public static void initialize() {
