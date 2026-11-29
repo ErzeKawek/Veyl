@@ -8,19 +8,6 @@ import net.minecraft.world.level.block.Block;
 
 public class DatagenHelpers {
 
-    public static void generateWoodModels(
-            BlockModelGenerators gen,
-            WoodSet wood
-    ) {
-        gen.woodProvider(wood.log).log(wood.log).wood(wood.wood);
-        gen.woodProvider(wood.strippedLog).log(wood.strippedLog).wood(wood.strippedWood);
-        gen.family(wood.planks).stairs(wood.stairs).slab(wood.slab).fence(wood.fence).fenceGate(wood.gate).button(wood.button).pressurePlate(wood.pressurePlate);
-        gen.family(wood.strippedLog).sign(wood.sign).hangingSign(wood.hangingSign);
-        gen.createDoor(wood.door);
-        gen.createTrapdoor(wood.trapdoor);
-        gen.createShelf(wood.shelf, wood.strippedLog);
-    }
-
     public static void generateMaterialModels(
             BlockModelGenerators gen,
             SimpleMaterial material
