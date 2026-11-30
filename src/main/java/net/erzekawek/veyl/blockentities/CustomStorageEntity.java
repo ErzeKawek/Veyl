@@ -1,6 +1,7 @@
 package net.erzekawek.veyl.blockentities;
 
 import net.erzekawek.veyl.blocks.VeylConfigurableStorageBlock;
+import net.erzekawek.veyl.utils.AllPurposeUtility;
 import net.erzekawek.veyl.utils.misc.LimitedContainer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -45,7 +46,7 @@ public class CustomStorageEntity extends BaseContainerBlockEntity {
 
     @Override
     protected AbstractContainerMenu createMenu(int id, Inventory inventory) {
-        int rows = Mth.clamp((items.size() + 8) / 9, 1, 6);
+        int rows = AllPurposeUtility.clamp((items.size() + 8) / 9, 1, 6);
         MenuType<ChestMenu> menuType = switch (rows) {
             case 1 -> MenuType.GENERIC_9x1; case 2 -> MenuType.GENERIC_9x2; case 3 -> MenuType.GENERIC_9x3;
             case 4 -> MenuType.GENERIC_9x4; case 5 -> MenuType.GENERIC_9x5; default -> MenuType.GENERIC_9x6;

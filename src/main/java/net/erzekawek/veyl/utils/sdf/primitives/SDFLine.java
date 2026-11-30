@@ -1,5 +1,6 @@
 package net.erzekawek.veyl.utils.sdf.primitives;
 
+import net.erzekawek.veyl.utils.AllPurposeUtility;
 import net.erzekawek.veyl.utils.sdf.SDF;
 import net.minecraft.util.Mth;
 
@@ -44,7 +45,7 @@ public class SDFLine extends SDF.Primitive {
 
     float dpb = pax * bax + pay * bay + paz * baz;
     float dbb = bax * bax + bay * bay + baz * baz;
-    float h = Mth.clamp(dpb / dbb, 0F, 1F);
+    float h = AllPurposeUtility.clamp(dpb / dbb, 0F, 1F);
     return (float) Math.sqrt(
         Math.pow(pax - bax * h, 2)
             + Math.pow(pay - bay * h, 2)

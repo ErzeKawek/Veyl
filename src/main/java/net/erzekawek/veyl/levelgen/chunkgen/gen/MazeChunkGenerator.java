@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
@@ -30,6 +31,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.BiConsumer;
 
 /** Generates mazes */
 public final class MazeChunkGenerator extends ChunkGenerator {
@@ -57,7 +59,7 @@ public final class MazeChunkGenerator extends ChunkGenerator {
     protected MapCodec<? extends ChunkGenerator> codec() { return CODEC; }
 
     @Override
-    public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState randomState, StructureManager structureManager, BiomeManager biomeManager, @Nullable WorldGenRegion carverBiomeRegion, Set<Holder<Biome>> possibleBiomes) {
+    public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState randomState, StructureManager structureManager, @Nullable WorldGenRegion carverBiomeRegion, Set<Holder<Biome>> possibleBiomes) {
         generateMaze(chunk);
         return CompletableFuture.completedFuture(chunk);
     }
@@ -136,7 +138,6 @@ public final class MazeChunkGenerator extends ChunkGenerator {
         return 0;
     }
 
-    @Override
     public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState randomState) {
         return settings.baseY();
     }
@@ -145,12 +146,12 @@ public final class MazeChunkGenerator extends ChunkGenerator {
     public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor level, RandomState randomState) {
         BlockState[] air = new BlockState[level.getHeight()];
         Arrays.fill(air, Blocks.AIR.defaultBlockState());
-        return new NoiseColumn(level.getMinY(), air);
+        return new NoiseColumn(level.getMinY(), air.length);
     }
 
     @Override
-    public void addDebugScreenInfo(List<String> result, RandomState randomState, BlockPos feetPos, SamplerContext samplerContext) {
+    public void addDebugScreenInfo(BiConsumer<String, String> addFact, RandomState randomState, BlockPos feetPos, SamplerContext samplerContext) {
         int cs = settings.cellSize();
-        result.add("Maze cell: " + Math.floorDiv(feetPos.getX(), cs) + ", " + Math.floorDiv(feetPos.getZ(), cs));
+        addFact.accept("Maze cell: " + Math.floorDiv(feetPos.getX(), cs) + ", " + Math.floorDiv(feetPos.getZ(), cs), "u");
     }
 }

@@ -78,6 +78,22 @@ public class AllPurposeUtility {
         return Math.sqrt(lengthSqr(x, y));
     }
 
+    public static int clamp(final int value, final int min, final int max) {
+        return Math.min(Math.max(value, min), max);
+    }
+
+    public static long clamp(final long value, final long min, final long max) {
+        return Math.min(Math.max(value, min), max);
+    }
+
+    public static float clamp(final float value, final float min, final float max) {
+        return value < min ? min : Math.min(value, max);
+    }
+
+    public static double clamp(final double value, final double min, final double max) {
+        return value < min ? min : Math.min(value, max);
+    }
+
     public static int getSeed(int seed, int x, int y) {
         int h = seed + x * 374761393 + y * 668265263;
         h = (h ^ (h >> 13)) * 1274126177;

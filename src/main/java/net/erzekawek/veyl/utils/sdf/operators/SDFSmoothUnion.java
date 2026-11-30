@@ -1,5 +1,6 @@
 package net.erzekawek.veyl.utils.sdf.operators;
 
+import net.erzekawek.veyl.utils.AllPurposeUtility;
 import net.erzekawek.veyl.utils.sdf.SDF;
 import net.minecraft.util.Mth;
 
@@ -17,7 +18,7 @@ public class SDFSmoothUnion extends SDF.BinaryOperator {
     float a = this.sourceA.getDistance(x, y, z);
     float b = this.sourceB.getDistance(x, y, z);
     this.selectValue(a, b);
-    float h = Mth.clamp(0.5F + 0.5F * (b - a) / radius, 0F, 1F);
+    float h = AllPurposeUtility.clamp(0.5F + 0.5F * (b - a) / radius, 0F, 1F);
     return Mth.lerp(h, b, a) - radius * h * (1F - h);
   }
 }

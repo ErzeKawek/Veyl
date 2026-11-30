@@ -1,6 +1,7 @@
 package net.erzekawek.veyl.blocks;
 
 import net.erzekawek.veyl.blockentities.CustomStorageEntity;
+import net.erzekawek.veyl.utils.AllPurposeUtility;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
@@ -19,7 +20,7 @@ public class VeylConfigurableStorageBlock extends BaseEntityBlock {
 
     public VeylConfigurableStorageBlock(int slots, Properties properties) {
         super(properties);
-        this.slots = Mth.clamp(slots, 1, 54);
+        this.slots = AllPurposeUtility.clamp(slots, 1, 54);
     }
 
     public int slots() { return slots; }

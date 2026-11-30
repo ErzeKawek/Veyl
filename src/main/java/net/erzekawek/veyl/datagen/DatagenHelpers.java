@@ -1,7 +1,6 @@
 package net.erzekawek.veyl.datagen;
 
 import net.erzekawek.veyl.types.SimpleMaterial;
-import net.erzekawek.veyl.types.VeylWood.*;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;

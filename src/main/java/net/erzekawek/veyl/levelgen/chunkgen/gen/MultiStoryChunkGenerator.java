@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
@@ -22,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.BiConsumer;
 
 /** multi-story roomgen */
 public final class MultiStoryChunkGenerator extends ChunkGenerator {
@@ -48,7 +50,7 @@ public final class MultiStoryChunkGenerator extends ChunkGenerator {
     @Override protected MapCodec<? extends ChunkGenerator> codec() { return CODEC; }
 
     @Override
-    public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState randomState, StructureManager structureManager, BiomeManager biomeManager, @Nullable WorldGenRegion carverBiomeRegion, Set<Holder<Biome>> possibleBiomes) {
+    public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState randomState, StructureManager structureManager, @Nullable WorldGenRegion carverBiomeRegion, Set<Holder<Biome>> possibleBiomes) {
         generateStories(chunk);
         return CompletableFuture.completedFuture(chunk);
     }
@@ -103,7 +105,6 @@ public final class MultiStoryChunkGenerator extends ChunkGenerator {
         return 0;
     }
 
-    @Override
     public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState randomState) {
         return settings.baseY();
     }
@@ -112,13 +113,13 @@ public final class MultiStoryChunkGenerator extends ChunkGenerator {
     public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor level, RandomState randomState) {
         BlockState[] air = new BlockState[level.getHeight()];
         Arrays.fill(air, Blocks.AIR.defaultBlockState());
-        return new NoiseColumn(level.getMinY(), air);
+        return new NoiseColumn(level.getMinY(), air.length);
     }
 
     @Override
-    public void addDebugScreenInfo(List<String> result, RandomState randomState, BlockPos feetPos, SamplerContext ctx) {
+    public void addDebugScreenInfo(BiConsumer<String, String> addFact, RandomState randomState, BlockPos feetPos, SamplerContext samplerContext) {
         int cs = settings.cellSize();
-        result.add("Multistory cell: " + Math.floorDiv(feetPos.getX(), cs) + ", " + Math.floorDiv(feetPos.getZ(), cs)
-                + " (" + settings.stories().size() + " stories)");
+        addFact.accept("Multistory cell: " + Math.floorDiv(feetPos.getX(), cs) + ", " + Math.floorDiv(feetPos.getZ(), cs)
+                + " (" + settings.stories().size() + " stories)", "ye");
     }
 }
