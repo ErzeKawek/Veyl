@@ -11,14 +11,14 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 
-public class VeylAreaUtils {
+public class VeylPositionUtils {
 
     public static final int CHUNK_RADIUS = 1;
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
     /** {@link LevelReader#getBiome(BlockPos)} blends the biomes of the quarts up to 5 blocks around the position. */
     private static final int BIOME_BLEND_MARGIN = 6;
 
-    private VeylAreaUtils() {
+    private VeylPositionUtils() {
     }
 
     public static boolean isRestricted(LevelReader level) {

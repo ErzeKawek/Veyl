@@ -8,11 +8,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
 public class VeylFeatureUtils {
 
     public static int getYOnSurface(WorldGenLevel world, int x, int z) {
-        return VeylAreaUtils.getHeight(world, Heightmap.Types.WORLD_SURFACE, x, z);
+        return VeylPositionUtils.getHeight(world, Heightmap.Types.WORLD_SURFACE, x, z);
     }
 
     public static int getYOnSurfaceWG(WorldGenLevel world, int x, int z) {
-        return VeylAreaUtils.getHeight(world, Heightmap.Types.WORLD_SURFACE_WG, x, z);
+        return VeylPositionUtils.getHeight(world, Heightmap.Types.WORLD_SURFACE_WG, x, z);
     }
 
     public static BlockPos getPosOnSurface(WorldGenLevel world, BlockPos pos) {

@@ -3,8 +3,18 @@ package net.erzekawek.veyl.datagen;
 import net.erzekawek.veyl.types.SimpleMaterial;
 import net.erzekawek.veyl.types.VeylWood.*;
 import net.minecraft.client.data.models.BlockModelGenerators;
-import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.renderer.special.ChestSpecialRenderer;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ComposterBlock;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+import java.util.Optional;
 
 public class DatagenHelpers {
 
@@ -28,6 +38,73 @@ public class DatagenHelpers {
             Block block
     ) {
         gen.createAxisAlignedPillarBlock(block, TexturedModel.COLUMN);
+    }
+
+    public static void createBarrel(BlockModelGenerators gen, Block barrel) {
+        TextureMapping closedTex = new TextureMapping()
+                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(barrel, "_top"))
+                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(barrel, "_side"))
+                .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(barrel, "_bottom"));
+        TextureMapping openTex = new TextureMapping()
+                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(barrel, "_top_open"))
+                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(barrel, "_side"))
+                .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(barrel, "_bottom"));
+
+        Identifier closed = ModelTemplates.CUBE_BOTTOM_TOP.create(barrel, closedTex, gen.modelOutput);
+        Identifier open = ModelTemplates.CUBE_BOTTOM_TOP.createWithSuffix(barrel, "_open", openTex, gen.modelOutput);
+
+        gen.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(barrel)
+                        .with(PropertyDispatch.initial(BlockStateProperties.FACING, BlockStateProperties.OPEN)
+                                .generate((facing, isOpen) -> {
+                                    MultiVariant v = BlockModelGenerators.plainVariant(isOpen ? open : closed);
+                                    return switch (facing) {
+                                        case DOWN -> v.with(BlockModelGenerators.X_ROT_180);
+                                        case UP -> v;
+                                        case NORTH -> v.with(BlockModelGenerators.X_ROT_90);
+                                        case EAST -> v.with(BlockModelGenerators.X_ROT_90).with(BlockModelGenerators.Y_ROT_90);
+                                        case SOUTH -> v.with(BlockModelGenerators.X_ROT_90).with(BlockModelGenerators.Y_ROT_180);
+                                        case WEST -> v.with(BlockModelGenerators.X_ROT_90).with(BlockModelGenerators.Y_ROT_270);
+                                    };
+                                }))
+        );
+        gen.registerSimpleItemModel(barrel, closed);
+    }
+
+    public static void createComposter(BlockModelGenerators gen, Block composter) {
+        ModelTemplate template = new ModelTemplate(
+                Optional.of(Identifier.withDefaultNamespace("block/composter")),
+                Optional.empty(),
+                TextureSlot.PARTICLE, TextureSlot.BOTTOM, TextureSlot.SIDE, TextureSlot.TOP, TextureSlot.INSIDE);
+
+        Identifier base = template.create(composter, new TextureMapping()
+                        .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(composter, "_side"))
+                        .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(composter, "_bottom"))
+                        .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(composter, "_side"))
+                        .put(TextureSlot.TOP, TextureMapping.getBlockTexture(composter, "_top"))
+                        .put(TextureSlot.INSIDE, TextureMapping.getBlockTexture(composter, "_inside")),
+                gen.modelOutput);
+
+        MultiPartGenerator gens = MultiPartGenerator.multiPart(composter)
+                .with(BlockModelGenerators.plainVariant(base));
+        for (int level = 1; level <= 7; level++) {
+            gens.with(BlockModelGenerators.condition().term(ComposterBlock.LEVEL, level),
+                    BlockModelGenerators.plainVariant(
+                            Identifier.withDefaultNamespace("block/composter_contents" + level)));
+        }
+        gens.with(BlockModelGenerators.condition().term(ComposterBlock.LEVEL, 8),
+                BlockModelGenerators.plainVariant(
+                        Identifier.withDefaultNamespace("block/composter_contents_ready")));
+
+        gen.blockStateOutput.accept(gens);
+        gen.registerSimpleItemModel(composter, base);
+    }
+
+    public static void createChest(BlockModelGenerators gen, Block chest, Block particle, String modid, String baseName) {
+        gen.createParticleOnlyBlock(chest, particle);
+        gen.itemModelOutput.accept(chest.asItem(), ItemModelUtils.specialModel(
+                ModelLocationUtils.getModelLocation(chest.asItem()),
+                new ChestSpecialRenderer.Unbaked(Identifier.fromNamespaceAndPath(modid, baseName))));
     }
 
 }

@@ -1,6 +1,6 @@
 package net.erzekawek.veyl.utils.block;
 
-import net.erzekawek.veyl.utils.feature.VeylAreaUtils;
+import net.erzekawek.veyl.utils.feature.VeylPositionUtils;
 import net.erzekawek.veyl.utils.misc.Flags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelAccessor;
@@ -21,7 +21,7 @@ public class PlacementHelper {
     }
 
     public static int downRay(LevelAccessor world, BlockPos pos, int maxDist) {
-        pos = VeylAreaUtils.clamp(world, pos);
+        pos = VeylPositionUtils.clamp(world, pos);
         int length = 0;
         for (int j = 1; j < maxDist && (world.isEmptyBlock(pos.below(j))); j++) {
             length++;
