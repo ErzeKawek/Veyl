@@ -70,7 +70,7 @@ public class DatagenHelpers {
         gen.registerSimpleItemModel(barrel, closed);
     }
 
-    private static void createComposter(BlockModelGenerators gen, Block composter) {
+    public static void createComposter(BlockModelGenerators gen, Block composter) {
         ModelTemplate template = new ModelTemplate(
                 Optional.of(Identifier.withDefaultNamespace("block/composter")),
                 Optional.empty(),
