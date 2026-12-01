@@ -1,8 +1,6 @@
 # Veyl
 
-Adds Reusable Code for My Mods.
-
-Such as, Maze Generation and that kind of stuff.
+Makes Life easier to bear.
 
 ## Docs
 
