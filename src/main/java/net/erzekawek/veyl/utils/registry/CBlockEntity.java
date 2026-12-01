@@ -1,5 +1,7 @@
 package net.erzekawek.veyl.utils.registry;
 
+import net.erzekawek.veyl.Veyl;
+import net.erzekawek.veyl.entity.ChairEntity;
 import net.erzekawek.veyl.types.Shelves;
 import net.erzekawek.veyl.types.Sign;
 import net.erzekawek.veyl.types.Sign.*;
@@ -8,6 +10,8 @@ import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityT
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
@@ -22,6 +26,14 @@ public class CBlockEntity {
     private CBlockEntity() {
 
     }
+
+    public static final EntityType<ChairEntity> CHAIR = UnifiedRegistry.registerEntity(
+            Veyl.id("chair"), EntityType.Builder
+                    .of(ChairEntity::new, MobCategory.MISC)
+                    .sized(0.5F, 0.8F)
+                    .fireImmune()
+                    .noSummon()
+    );
 
     public record Types(
             BlockEntityType<Sign.VeylSignBlockEntity> sign,

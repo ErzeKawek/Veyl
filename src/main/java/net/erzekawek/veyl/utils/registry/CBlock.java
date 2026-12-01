@@ -1,7 +1,7 @@
 package net.erzekawek.veyl.utils.registry;
 
-import net.erzekawek.veyl.blocks.VeylDoublePlantBlock;
-import net.erzekawek.veyl.blocks.VeylRiftBlock;
+import net.erzekawek.veyl.blocks.CDoublePlantBlock;
+import net.erzekawek.veyl.blocks.PositionalRiftBlock;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
@@ -14,7 +14,7 @@ import net.minecraft.world.phys.Vec3;
 public class CBlock {
 
     public static Block makeRift(String modid, String name, int light, ResourceKey<Level> dim, int destX, int destY, int destZ, float yaw) {
-        return UnifiedRegistry.registerBlock(modid, name, settings -> new VeylRiftBlock(
+        return UnifiedRegistry.registerBlock(modid, name, settings -> new PositionalRiftBlock(
                 BlockBehaviour.Properties.of()
                         .noCollision()
                         .strength(-1f, 3600000)
@@ -27,7 +27,7 @@ public class CBlock {
     }
 
     public static Block makeDoublePlant(String modid, String name, TagKey<Block> placeableOn) {
-        return UnifiedRegistry.registerBlock(modid, name, settings -> new VeylDoublePlantBlock(
+        return UnifiedRegistry.registerBlock(modid, name, settings -> new CDoublePlantBlock(
                 placeableOn,
                 BlockBehaviour.Properties.of()
                         .noCollision()

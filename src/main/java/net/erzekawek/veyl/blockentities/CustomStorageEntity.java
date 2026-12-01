@@ -1,6 +1,6 @@
 package net.erzekawek.veyl.blockentities;
 
-import net.erzekawek.veyl.blocks.VeylConfigurableStorageBlock;
+import net.erzekawek.veyl.blocks.ConfigurableStorageBlock;
 import net.erzekawek.veyl.utils.misc.LimitedContainer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -30,7 +30,7 @@ public class CustomStorageEntity extends BaseContainerBlockEntity {
     }
 
     private static int slotCount(BlockState state) {
-        return state.getBlock() instanceof VeylConfigurableStorageBlock b ? b.slots() : 27;
+        return state.getBlock() instanceof ConfigurableStorageBlock b ? b.slots() : 27;
     }
 
     @Override protected Component getDefaultName() {

@@ -9,6 +9,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -145,6 +147,16 @@ public class UnifiedRegistry {
     private static ResourceKey<Biome> registerBiome(String modid, String name) {
         ResourceKey<Biome> key = ResourceKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(modid, name));
         return key;
+    }
+
+    public static <T extends Entity> EntityType<T> registerEntity(
+            Identifier id,
+            EntityType.Builder<T> entityBuilder
+    ) {
+        ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id);
+        var entity = entityBuilder.build(key);
+        Registry.register(BuiltInRegistries.ENTITY_TYPE, key, entity);
+        return entity;
     }
 
     public static void initialize() {

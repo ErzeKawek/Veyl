@@ -17,10 +17,10 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
 import java.util.List;
 
-public class VeylDoublePlantBlock extends DoublePlantBlock {
+public class CDoublePlantBlock extends DoublePlantBlock {
     private final TagKey<Block> placeableOn;
 
-    public VeylDoublePlantBlock(TagKey<Block> placeableOn, Properties properties) {
+    public CDoublePlantBlock(TagKey<Block> placeableOn, Properties properties) {
         super(properties);
         this.placeableOn = placeableOn;
     }

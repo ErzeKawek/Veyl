@@ -3,8 +3,12 @@ package net.erzekawek.veyl.utils.block;
 import net.erzekawek.veyl.utils.feature.VeylPositionUtils;
 import net.erzekawek.veyl.utils.misc.Flags;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
 
 public class PlacementHelper {
 

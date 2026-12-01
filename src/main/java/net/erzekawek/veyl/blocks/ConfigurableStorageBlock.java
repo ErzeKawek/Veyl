@@ -13,11 +13,11 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-public class VeylConfigurableStorageBlock extends BaseEntityBlock {
+public class ConfigurableStorageBlock extends BaseEntityBlock {
     private final int slots;
     private BlockEntityType<CustomStorageEntity> type;
 
-    public VeylConfigurableStorageBlock(int slots, Properties properties) {
+    public ConfigurableStorageBlock(int slots, Properties properties) {
         super(properties);
         this.slots = Mth.clamp(slots, 1, 54);
     }

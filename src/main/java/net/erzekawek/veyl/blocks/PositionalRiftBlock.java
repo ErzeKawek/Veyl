@@ -11,12 +11,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 
-public class VeylRiftBlock extends Block {
+public class PositionalRiftBlock extends Block {
     private final ResourceKey<Level> targetDimension;
     private final Vec3 targetPosition;
     private final float targetYaw;
 
-    public VeylRiftBlock(Properties settings, ResourceKey<Level> dimension, Vec3 pos, float yaw) {
+    public PositionalRiftBlock(Properties settings, ResourceKey<Level> dimension, Vec3 pos, float yaw) {
         super(settings);
         this.targetDimension = dimension;
         this.targetPosition = pos;
