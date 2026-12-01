@@ -30,7 +30,7 @@ public class UnifiedRegistry {
     }
 
     public static Block registerBlock(String modid, String name, Function<BlockBehaviour.Properties, Block> factory, boolean hasItem) {
-        return registerBlock(modid, name, factory, BlockBehaviour.Properties.of(), hasItem);
+        return registerBlock(modid, name, factory, BlockBehaviour.Properties.of().setId(BlockBehaviour.Properties.of().blockId()), hasItem);
     }
 
     private static Block registerBlock(

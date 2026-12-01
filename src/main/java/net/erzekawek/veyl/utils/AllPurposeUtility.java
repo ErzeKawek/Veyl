@@ -46,6 +46,14 @@ public class AllPurposeUtility {
         return min + random.nextFloat() * (max - min);
     }
 
+    public static float clamp(final float value, final float min, final float max) {
+        return value < min ? min : Math.min(value, max);
+    }
+
+    public static double clamp(final double value, final double min, final double max) {
+        return value < min ? min : Math.min(value, max);
+    }
+
     public static float lengthSqr(float x, float y, float z) {
         return x * x + y * y + z * z;
     }
