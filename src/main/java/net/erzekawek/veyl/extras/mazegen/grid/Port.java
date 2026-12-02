@@ -1,4 +1,4 @@
-package net.erzekawek.veyl.levelgen.chunkgen.grid;
+package net.erzekawek.veyl.extras.mazegen.grid;
 
 /** room openings */
 public record Port(int cx, int cz, Side side) {

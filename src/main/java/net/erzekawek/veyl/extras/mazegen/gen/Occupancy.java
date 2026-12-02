@@ -1,7 +1,7 @@
-package net.erzekawek.veyl.levelgen.chunkgen.gen;
+package net.erzekawek.veyl.extras.mazegen.gen;
 
-import net.erzekawek.veyl.levelgen.chunkgen.grid.Port;
-import net.erzekawek.veyl.levelgen.chunkgen.rooms.LoadedRoom;
+import net.erzekawek.veyl.extras.mazegen.grid.Port;
+import net.erzekawek.veyl.extras.mazegen.rooms.LoadedRoom;
 
 import java.util.ArrayList;
 import java.util.List;

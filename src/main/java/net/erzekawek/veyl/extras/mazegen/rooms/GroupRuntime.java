@@ -1,7 +1,7 @@
-package net.erzekawek.veyl.levelgen.chunkgen.rooms;
+package net.erzekawek.veyl.extras.mazegen.rooms;
 
 import net.erzekawek.veyl.Veyl;
-import net.erzekawek.veyl.levelgen.chunkgen.grid.Side;
+import net.erzekawek.veyl.extras.mazegen.grid.Side;
 import net.minecraft.util.RandomSource;
 
 import java.util.*;

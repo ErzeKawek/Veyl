@@ -1,4 +1,4 @@
-package net.erzekawek.veyl.levelgen.chunkgen.grid;
+package net.erzekawek.veyl.extras.mazegen.grid;
 
 /** sides n = -z, e = +x, s = +z, w = -x */
 public enum Side {

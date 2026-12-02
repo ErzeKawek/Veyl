@@ -1,10 +1,10 @@
 package net.erzekawek.veyl;
 
-import net.erzekawek.veyl.levelgen.chunkgen.gen.MazeChunkGenerator;
-import net.erzekawek.veyl.levelgen.chunkgen.gen.MazeRegion;
-import net.erzekawek.veyl.levelgen.chunkgen.gen.MultiStoryChunkGenerator;
-import net.erzekawek.veyl.levelgen.chunkgen.gen.MultiStoryRegion;
-import net.erzekawek.veyl.levelgen.chunkgen.rooms.RoomGroup;
+import net.erzekawek.veyl.extras.mazegen.gen.MazeChunkGenerator;
+import net.erzekawek.veyl.extras.mazegen.gen.MazeRegion;
+import net.erzekawek.veyl.extras.mazegen.gen.MultiStoryChunkGenerator;
+import net.erzekawek.veyl.extras.mazegen.gen.MultiStoryRegion;
+import net.erzekawek.veyl.extras.mazegen.rooms.RoomGroup;
 import net.erzekawek.veyl.utils.registry.CBlock;
 import net.erzekawek.veyl.utils.registry.UnifiedRegistry;
 import net.fabricmc.api.ModInitializer;

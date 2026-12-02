@@ -1,14 +1,12 @@
-package net.erzekawek.veyl.levelgen.chunkgen.gen;
+package net.erzekawek.veyl.extras.mazegen.gen;
 
 import net.erzekawek.veyl.Veyl;
-import net.erzekawek.veyl.levelgen.chunkgen.grid.Port;
-import net.erzekawek.veyl.levelgen.chunkgen.grid.Side;
-import net.erzekawek.veyl.levelgen.chunkgen.rooms.GroupRuntime;
-import net.erzekawek.veyl.levelgen.chunkgen.rooms.LoadedRoom;
-import net.erzekawek.veyl.levelgen.chunkgen.rooms.RoomGroup;
+import net.erzekawek.veyl.extras.mazegen.grid.Port;
+import net.erzekawek.veyl.extras.mazegen.grid.Side;
+import net.erzekawek.veyl.extras.mazegen.rooms.GroupRuntime;
+import net.erzekawek.veyl.extras.mazegen.rooms.LoadedRoom;
+import net.erzekawek.veyl.extras.mazegen.rooms.RoomGroup;
 import net.minecraft.util.RandomSource;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;

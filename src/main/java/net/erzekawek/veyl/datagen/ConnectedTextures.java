@@ -1,5 +1,6 @@
 package net.erzekawek.veyl.datagen;
 
+import net.erzekawek.veyl.Veyl;
 import net.erzekawek.veyl.blocks.CustomCTBlock;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
@@ -54,7 +55,7 @@ public final class ConnectedTextures {
         };
     }
 
-    public static void create(String modid, BlockModelGenerators generator, Block block, Set<Direction> connectedFaces) {
+    public static void create(BlockModelGenerators generator, Block block, Set<Direction> connectedFaces) {
         // base cube
         Identifier baseModel = ModelTemplates.CUBE_ALL.create(block, TextureMapping.cube(block), generator.modelOutput);
 
@@ -68,7 +69,7 @@ public final class ConnectedTextures {
                 String suffix = "_edge_" + face.getName() + "_" + neighbour.getName();
 
                 ModelTemplate template = new ModelTemplate(
-                        Optional.of(Identifier.fromNamespaceAndPath(modid,
+                        Optional.of(Veyl.id(
                                 "block/connected/edge_" + face.getName() + "_" + neighbour.getName())),
                         Optional.empty(),
                         EDGE);

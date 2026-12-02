@@ -1,4 +1,4 @@
-package net.erzekawek.veyl.levelgen.chunkgen.gen;
+package net.erzekawek.veyl.extras.mazegen.gen;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;

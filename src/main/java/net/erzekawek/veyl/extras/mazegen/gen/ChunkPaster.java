@@ -1,6 +1,6 @@
-package net.erzekawek.veyl.levelgen.chunkgen.gen;
+package net.erzekawek.veyl.extras.mazegen.gen;
 
-import net.erzekawek.veyl.levelgen.chunkgen.rooms.LoadedRoom;
+import net.erzekawek.veyl.extras.mazegen.rooms.LoadedRoom;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.DoubleTag;

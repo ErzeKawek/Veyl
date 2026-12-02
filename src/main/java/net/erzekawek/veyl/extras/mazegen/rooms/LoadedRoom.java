@@ -1,8 +1,8 @@
-package net.erzekawek.veyl.levelgen.chunkgen.rooms;
+package net.erzekawek.veyl.extras.mazegen.rooms;
 
 import net.erzekawek.veyl.Veyl;
-import net.erzekawek.veyl.levelgen.chunkgen.grid.Port;
-import net.erzekawek.veyl.levelgen.chunkgen.grid.Side;
+import net.erzekawek.veyl.extras.mazegen.grid.Port;
+import net.erzekawek.veyl.extras.mazegen.grid.Side;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;

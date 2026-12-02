@@ -1,4 +1,4 @@
-package net.erzekawek.veyl.levelgen.chunkgen.rooms;
+package net.erzekawek.veyl.extras.mazegen.rooms;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
