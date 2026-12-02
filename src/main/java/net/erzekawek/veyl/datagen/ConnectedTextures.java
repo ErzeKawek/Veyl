@@ -70,7 +70,7 @@ public final class ConnectedTextures {
 
                 ModelTemplate template = new ModelTemplate(
                         Optional.of(Veyl.id(
-                                "block/connected/edge_" + face.getName() + "_" + neighbour.getName())),
+                                "block/ct/edge_" + face.getName() + "_" + neighbour.getName())),
                         Optional.empty(),
                         EDGE);
 
