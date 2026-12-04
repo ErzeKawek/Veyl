@@ -112,7 +112,7 @@ public class DatagenHelpers {
                 new ChestSpecialRenderer.Unbaked(Identifier.fromNamespaceAndPath(modid, baseName))));
     }
 
-    public static void createLadder(BlockModelGenerators gen, Block ladder, String templateModid) {
+    public static void createLadder(BlockModelGenerators gen, Block ladder) {
         ModelTemplate template = new ModelTemplate(
                 Optional.of(Veyl.id("block/bases/ladder_base")),
                 Optional.empty(),
