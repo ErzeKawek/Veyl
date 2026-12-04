@@ -1,5 +1,6 @@
 package net.erzekawek.veyl.datagen;
 
+import net.erzekawek.veyl.Veyl;
 import net.erzekawek.veyl.types.SimpleMaterial;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
@@ -9,6 +10,7 @@ import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.special.ChestSpecialRenderer;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -101,9 +103,26 @@ public class DatagenHelpers {
 
     public static void createChest(BlockModelGenerators gen, Block chest, Block particle, String modid, String baseName) {
         gen.createParticleOnlyBlock(chest, particle);
-        gen.itemModelOutput.accept(chest.asItem(), ItemModelUtils.specialModel(
-                ModelLocationUtils.getModelLocation(chest.asItem()),
+
+        Item item = chest.asItem();
+        Identifier base = ModelTemplates.CHEST_INVENTORY.create(item, TextureMapping.particle(particle), gen.modelOutput);
+
+        gen.itemModelOutput.accept(item, ItemModelUtils.specialModel(
+                base,
                 new ChestSpecialRenderer.Unbaked(Identifier.fromNamespaceAndPath(modid, baseName))));
+    }
+
+    public static void createLadder(BlockModelGenerators gen, Block ladder, String templateModid) {
+        ModelTemplate template = new ModelTemplate(
+                Optional.of(Veyl.id("block/bases/ladder_base")),
+                Optional.empty(),
+                TextureSlot.TEXTURE);
+
+        Identifier model = template.create(ladder, TextureMapping.defaultTexture(ladder), gen.modelOutput);
+
+        gen.blockStateOutput.accept(MultiVariantGenerator
+                .dispatch(ladder, BlockModelGenerators.plainVariant(model))
+                .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
     }
 
 }

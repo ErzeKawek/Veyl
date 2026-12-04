@@ -19,13 +19,11 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Datagen helper for ConnectedTextureBlock.
+ * Datagen helper for CustomCTBlock.
  *
  * Textures it expects (assets/<modid>/textures/block/):
  *   <block>.png, <block>_edge_0.png (top), _edge_1.png (right), _edge_2.png (bottom), _edge_3.png (left)
  *
- * It also expects the 24 shared parent models in
- *   assets/<modid>/models/block/connected/edge_<face>_<direction>.json
  */
 public final class ConnectedTextures {
     public static final Set<Direction> SIDES = EnumSet.of(Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST);

@@ -3,6 +3,7 @@ package net.erzekawek.veyl.utils;
 import net.erzekawek.veyl.utils.misc.Flags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
@@ -24,6 +25,7 @@ public class AllPurposeUtility {
         }
     }
 
+    private static final Vec3i[] RANDOM_OFFSETS = new Vec3i[3 * 3 * 3 - 1];
     public static final Random RANDOM = new Random();
 
     public int nextInt() {
@@ -143,6 +145,11 @@ public class AllPurposeUtility {
             array[i] = array[i2];
             array[i2] = element;
         }
+    }
+
+    public static Vec3i[] getOffsets(RandomSource random) {
+        AllPurposeUtility.shuffle(RANDOM_OFFSETS, random);
+        return RANDOM_OFFSETS;
     }
 
     private static final int ALPHA = 255 << 24;

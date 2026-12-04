@@ -4,7 +4,9 @@
   "version": "${version}",
   "name": "Veyl",
   "description": "A Library for making life easier",
-  "authors": [],
+  "authors": [
+    "ErzeKawek (Lead Dev)"
+  ],
   "contact": {},
   "license": "MIT",
   "icon": "assets/veyl/icon.png",
