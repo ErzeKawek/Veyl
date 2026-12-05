@@ -1,6 +1,6 @@
-package net.erzekawek.veyl.types;
+package net.erzekawek.veyl.blocks.vanillabases;
 
-import net.erzekawek.veyl.utils.registry.CBlockEntity;
+import net.erzekawek.veyl.utils.registry.VeylBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.CeilingHangingSignBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
 
-public class Sign {
+public class Signs {
 
     public static class VeylStandingSignBlock extends StandingSignBlock {
 
@@ -99,9 +99,10 @@ public class Sign {
     public static class VeylSignBlockEntity extends SignBlockEntity {
 
         public VeylSignBlockEntity(BlockPos pos, BlockState state) {
-            super(CBlockEntity.of(state.getBlock()).sign(), pos, state);
+            super(VeylBlockEntities.SIGN, pos, state);
         }
     }
+
     public static class VeylHangingSignBlockEntity extends HangingSignBlockEntity {
 
         public VeylHangingSignBlockEntity(BlockPos pos, BlockState state) {
@@ -110,13 +111,12 @@ public class Sign {
 
         @Override
         public BlockEntityType<?> getType() {
-            BlockState s = getBlockState();
-            return s == null ? super.getType() : CBlockEntity.of(s.getBlock()).hangingSign();
+            return VeylBlockEntities.HANGING_SIGN;
         }
 
         @Override
         public boolean isValidBlockState(BlockState blockState) {
-            return CBlockEntity.of(blockState.getBlock()).hangingSign().isValid(blockState);
+            return this.getType().isValid(blockState);
         }
     }
 }

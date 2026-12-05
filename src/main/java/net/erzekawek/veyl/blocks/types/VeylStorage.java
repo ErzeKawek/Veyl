@@ -1,4 +1,4 @@
-package net.erzekawek.veyl.types;
+package net.erzekawek.veyl.blocks.types;
 
 import net.erzekawek.veyl.blockentities.CustomStorageEntity;
 import net.erzekawek.veyl.blocks.ConfigurableStorageBlock;

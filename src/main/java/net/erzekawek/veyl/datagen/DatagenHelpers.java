@@ -1,7 +1,9 @@
 package net.erzekawek.veyl.datagen;
 
 import net.erzekawek.veyl.Veyl;
-import net.erzekawek.veyl.types.SimpleMaterial;
+import net.erzekawek.veyl.blocks.types.ExtraWoodBlocks;
+import net.erzekawek.veyl.blocks.types.SimpleMaterial;
+import net.erzekawek.veyl.blocks.types.SimpleWood;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
@@ -9,6 +11,7 @@ import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.special.ChestSpecialRenderer;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -123,6 +126,48 @@ public class DatagenHelpers {
         gen.blockStateOutput.accept(MultiVariantGenerator
                 .dispatch(ladder, BlockModelGenerators.plainVariant(model))
                 .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+    }
+
+    public static void createBookshelf(BlockModelGenerators gen, Block bookshelf, Block planks) {
+        TextureMapping textures = new TextureMapping()
+                .put(TextureSlot.SIDE, new Material(ModelLocationUtils.getModelLocation(bookshelf)))
+                .put(TextureSlot.END, new Material(ModelLocationUtils.getModelLocation(planks)));
+
+        Identifier model = ModelTemplates.CUBE_COLUMN.create(bookshelf, textures, gen.modelOutput);
+
+        gen.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(
+                bookshelf, BlockModelGenerators.plainVariant(model)));
+        gen.registerSimpleItemModel(bookshelf, model);
+    }
+
+    public static void createWoodModels(
+            BlockModelGenerators gen,
+            SimpleWood.SimpleWoodset wood
+    ) {
+        gen.woodProvider(wood.log).log(wood.log).wood(wood.wood);
+        gen.woodProvider(wood.strippedLog).log(wood.strippedLog)
+                .wood(wood.strippedWood);
+        gen.family(wood.planks).stairs(wood.stairs)
+                .slab(wood.slab).fence(wood.fence).fenceGate(wood.gate).button(wood.button)
+                .pressurePlate(wood.pressurePlate);
+        //blockModelGenerator.family(wood.strippedLog).sign(wood.sign).hangingSign(wood.hangingSign);
+        gen.createDoor(wood.door);
+        gen.createTrapdoor(wood.trapdoor);
+        gen.createShelf(wood.shelf, wood.strippedLog);
+    }
+
+    public static void createExtraWoodModels(
+            String modid,
+            BlockModelGenerators gen,
+            SimpleWood.SimpleWoodset wood,
+            ExtraWoodBlocks.Extras extras
+    ) {
+        gen.createCraftingTableLike(extras.craftingTable, wood.planks, TextureMapping::craftingTable);
+        DatagenHelpers.createBarrel(gen, extras.barrel);
+        DatagenHelpers.createComposter(gen, extras.composter);
+        DatagenHelpers.createChest(gen, extras.chest, wood.planks, modid, extras.baseName + "_chest");
+        DatagenHelpers.createLadder(gen, extras.ladder);
+        createBookshelf(gen, extras.bookshelf, wood.planks);
     }
 
 }

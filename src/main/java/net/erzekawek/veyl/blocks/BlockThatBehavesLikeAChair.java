@@ -1,7 +1,7 @@
 package net.erzekawek.veyl.blocks;
 
 import net.erzekawek.veyl.entity.ChairEntity;
-import net.erzekawek.veyl.utils.registry.CBlockEntity;
+import net.erzekawek.veyl.utils.registry.VeylBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -102,7 +102,7 @@ public class BlockThatBehavesLikeAChair extends Block {
         double pz = pos.getZ() + 0.5;
         float yaw = state.getValue(FACING).getOpposite().toYRot();
 
-        entity = CBlockEntity.CHAIR.create(world, EntitySpawnReason.SPAWN_ITEM_USE);
+        entity = VeylBlockEntities.CHAIR.create(world, EntitySpawnReason.SPAWN_ITEM_USE);
         entity.snapTo(px, py, pz, yaw, 0);
         entity.setNoGravity(true);
         entity.setSilent(true);

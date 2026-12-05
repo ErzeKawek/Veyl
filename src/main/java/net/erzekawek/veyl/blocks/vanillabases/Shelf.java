@@ -1,6 +1,6 @@
-package net.erzekawek.veyl.types;
+package net.erzekawek.veyl.blocks.vanillabases;
 
-import net.erzekawek.veyl.utils.registry.CBlockEntity;
+import net.erzekawek.veyl.utils.registry.VeylBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.ShelfBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -8,9 +8,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ShelfBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class Shelves extends ShelfBlock {
+public class Shelf extends ShelfBlock {
 
-    public Shelves(Properties settings) {
+    public Shelf(Properties settings) {
         super(settings
         );
     }
@@ -28,13 +28,12 @@ public class Shelves extends ShelfBlock {
 
         @Override
         public BlockEntityType<?> getType() {
-            BlockState s = getBlockState();
-            return s == null ? super.getType() : CBlockEntity.of(s.getBlock()).shelf();
+            return VeylBlockEntities.SHELF;
         }
 
         @Override
         public boolean isValidBlockState(BlockState blockState) {
-            return CBlockEntity.of(blockState.getBlock()).shelf().isValid(blockState);
+            return this.getType().isValid(blockState);
         }
     }
 }

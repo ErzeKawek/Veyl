@@ -1,4 +1,4 @@
-package net.erzekawek.veyl.types;
+package net.erzekawek.veyl.blocks.types;
 
 import net.erzekawek.veyl.utils.registry.UnifiedRegistry;
 import net.minecraft.world.level.block.*;

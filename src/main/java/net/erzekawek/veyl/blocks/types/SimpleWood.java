@@ -1,4 +1,4 @@
-package net.erzekawek.veyl.types;
+package net.erzekawek.veyl.blocks.types;
 
 import net.erzekawek.veyl.utils.registry.UnifiedRegistry;
 import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
@@ -21,13 +21,14 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+import net.erzekawek.veyl.blocks.vanillabases.*;
 
 import java.util.Arrays;
 import java.util.List;
 
-public class VeylWood {
+public class SimpleWood {
 
-    public static class WoodSet {
+    public static class SimpleWoodset {
 
         public final String baseName;
         public final WoodType woodType;
@@ -44,18 +45,16 @@ public class VeylWood {
         public final Block gate;
         public final Block button;
         public final Block pressurePlate;
-        public final Block ladder;
         public final Block sign;
         public final Block wallSign;
         public final Block hangingSign;
         public final Block wallHangingSign;
         public final Block shelf;
-        // public final Block stool;
         public final List<Block> blocks;
         private final MapColor woodColor;
         private final SoundType logSounds;
 
-        public WoodSet(String modid, String name, MapColor barkColor, MapColor woodColor) {
+        public SimpleWoodset(String modid, String name, MapColor barkColor, MapColor woodColor) {
             this.baseName = name;
             this.woodColor = woodColor;
 
@@ -296,29 +295,10 @@ public class VeylWood {
                                     .cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
                     )
             );
-            ladder = UnifiedRegistry.registerSpecialBlockItem(
-                    modid,
-                    baseName + "_ladder",
-                    settings -> new LadderBlock(
-                            settings
-                                    .strength(0.4F)
-                                    .sound(SoundType.LADDER)
-                                    .noOcclusion()
-                                    .pushReaction(PushReaction.POPPED)
-                    ),
-                    (block, id) -> new BlockItem(
-                            block,
-                            new Item.Properties()
-                                    .setId(id.item())
-                                    .useBlockDescriptionPrefix()
-                                    .requiredFeatures(block.requiredFeatures())
-                                    .cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
-                    )
-            );
             sign = UnifiedRegistry.registerBlock(
                     modid,
                     baseName + "_sign",
-                    settings -> new Sign.VeylStandingSignBlock(
+                    settings -> new Signs.VeylStandingSignBlock(
                             woodType,
                             settings.mapColor(planks.defaultMapColor())
                     ),
@@ -327,7 +307,7 @@ public class VeylWood {
             wallSign = UnifiedRegistry.registerBlock(
                     modid,
                     baseName + "_wall_sign",
-                    settings -> new Sign.VeylWallSignBlock(
+                    settings -> new Signs.VeylWallSignBlock(
                             woodType,
                             settings
                                     .mapColor(planks.defaultMapColor())
@@ -355,7 +335,7 @@ public class VeylWood {
             hangingSign = UnifiedRegistry.registerBlock(
                     modid,
                     baseName + "_hanging_sign",
-                    settings -> new Sign.VeylCeilingHangingSignBlock(
+                    settings -> new Signs.VeylCeilingHangingSignBlock(
                             woodType,
                             settings.mapColor(planks.defaultMapColor())
                     ),
@@ -364,7 +344,7 @@ public class VeylWood {
             wallHangingSign = UnifiedRegistry.registerBlock(
                     modid,
                     baseName + "_wall_hanging_sign",
-                    settings -> new Sign.VeylWallHangingSignBlock(
+                    settings -> new Signs.VeylWallHangingSignBlock(
                             woodType,
                             settings
                                     .overrideLootTable(hangingSign.getLootTable())
@@ -383,7 +363,7 @@ public class VeylWood {
                     ),
                     new Item.Properties()
                             .stacksTo(16).setId(
-                                    ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(modid, baseName + "_hanging_sign"))
+                                    ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(modid,baseName + "_hanging_sign"))
                             ).useBlockDescriptionPrefix()
                             .cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS)
                             .signText()
@@ -391,7 +371,7 @@ public class VeylWood {
             shelf = UnifiedRegistry.registerSpecialBlockItem(
                     modid,
                     baseName + "_shelf",
-                    settings -> new Shelves(
+                    settings -> new Shelf(
                             settings.mapColor(planks.defaultMapColor())
                                     .instrument(NoteBlockInstrument.BASS)
                                     .sound(SoundType.SHELF)
@@ -407,6 +387,7 @@ public class VeylWood {
                                     .cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)
                     )
             );
+
 
             for (Block block : Arrays.asList(log, strippedLog, wood, strippedWood)) {
                 FlammableBlockRegistry.getDefaultInstance().add(block, 5, 5);
@@ -430,7 +411,6 @@ public class VeylWood {
                     gate,
                     button,
                     pressurePlate,
-                    ladder,
                     sign,
                     hangingSign,
                     shelf
@@ -462,7 +442,7 @@ public class VeylWood {
                 .soundType(soundGroup)
                 .hangingSignSoundType(createWoodSoundGroup(modid, name + "_hanging_sign"))
                 .fenceGateCloseSound(UnifiedRegistry.registerSound(modid, "block." + name + "_fence_gate.close"))
-                .fenceGateOpenSound(UnifiedRegistry.registerSound(modid, "block." + name + "_fence_gate.open"))
+                .fenceGateOpenSound(UnifiedRegistry.registerSound(modid,"block." + name + "_fence_gate.open"))
                 .register(Identifier.fromNamespaceAndPath(modid, name), createWoodSetType(modid, name, soundGroup));
     }
 
@@ -473,14 +453,14 @@ public class VeylWood {
                 .buttonActivatedByArrows(true)
                 .pressurePlateActivationRule(BlockSetType.PressurePlateSensitivity.EVERYTHING)
                 .soundType(soundGroup)
-                .doorCloseSound(UnifiedRegistry.registerSound(modid, "block." + name + "_door.close"))
-                .doorOpenSound(UnifiedRegistry.registerSound(modid, "block." + name + "_door.open"))
-                .trapdoorCloseSound(UnifiedRegistry.registerSound(modid, "block." + name + "_trapdoor.close"))
-                .trapdoorOpenSound(UnifiedRegistry.registerSound(modid, "block." + name + "_trapdoor.open"))
+                .doorCloseSound(UnifiedRegistry.registerSound(modid,"block." + name + "_door.close"))
+                .doorOpenSound(UnifiedRegistry.registerSound(modid,"block." + name + "_door.open"))
+                .trapdoorCloseSound(UnifiedRegistry.registerSound(modid,"block." + name + "_trapdoor.close"))
+                .trapdoorCloseSound(UnifiedRegistry.registerSound(modid,"block." + name + "_trapdoor.open"))
                 .pressurePlateClickOffSound(
-                        UnifiedRegistry.registerSound(modid, "block." + name + "_pressure_plate.click_off")
+                        UnifiedRegistry.registerSound(modid,"block." + name + "_pressure_plate.click_off")
                 ).pressurePlateClickOnSound(
-                        UnifiedRegistry.registerSound(modid, "block." + name + "_pressure_plate.click_on")
+                        UnifiedRegistry.registerSound(modid,"block." + name + "_pressure_plate.click_on")
                 ).register(Identifier.fromNamespaceAndPath(modid, name));
 
     }
@@ -489,11 +469,11 @@ public class VeylWood {
         return new SoundType(
                 1.0F,
                 1.0F,
-                UnifiedRegistry.registerSound(modid, "block." + name + ".break"),
-                UnifiedRegistry.registerSound(modid, "block." + name + ".step"),
-                UnifiedRegistry.registerSound(modid, "block." + name + ".place"),
-                UnifiedRegistry.registerSound(modid, "block." + name + ".hit"),
-                UnifiedRegistry.registerSound(modid, "block." + name + ".fall")
+                UnifiedRegistry.registerSound(modid,"block." + name + ".break"),
+                UnifiedRegistry.registerSound(modid,"block." + name + ".step"),
+                UnifiedRegistry.registerSound(modid,"block." + name + ".place"),
+                UnifiedRegistry.registerSound(modid,"block." + name + ".hit"),
+                UnifiedRegistry.registerSound(modid,"block." + name + ".fall")
         );
     }
 

@@ -7,6 +7,7 @@ import net.erzekawek.veyl.extras.mazegen.gen.MultiStoryRegion;
 import net.erzekawek.veyl.extras.mazegen.rooms.RoomGroup;
 import net.erzekawek.veyl.utils.registry.CBlock;
 import net.erzekawek.veyl.utils.registry.UnifiedRegistry;
+import net.erzekawek.veyl.utils.registry.VeylBlockEntities;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.Registry;
@@ -38,6 +39,7 @@ public class Veyl implements ModInitializer {
 
         UnifiedRegistry.initialize();
         CBlock.initialize();
+        VeylBlockEntities.init();
 
         Registry.register(BuiltInRegistries.CHUNK_GENERATOR, id("maze"), MazeChunkGenerator.CODEC);
         Registry.register(BuiltInRegistries.CHUNK_GENERATOR, id("multistory"), MultiStoryChunkGenerator.CODEC);
