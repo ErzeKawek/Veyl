@@ -3,6 +3,7 @@ package net.erzekawek.veyl.datagen;
 import net.erzekawek.veyl.Veyl;
 import net.erzekawek.veyl.blocks.types.ExtraWoodBlocks;
 import net.erzekawek.veyl.blocks.types.SimpleMaterial;
+import net.erzekawek.veyl.blocks.types.SimpleMetalBlock;
 import net.erzekawek.veyl.blocks.types.SimpleWood;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
@@ -168,6 +169,15 @@ public class DatagenHelpers {
         DatagenHelpers.createChest(gen, extras.chest, wood.planks, modid, extras.baseName + "_chest");
         DatagenHelpers.createLadder(gen, extras.ladder);
         createBookshelf(gen, extras.bookshelf, wood.planks);
+    }
+
+    public static void createMetallicModels(
+            BlockModelGenerators gen,
+            SimpleMetalBlock metal
+    ) {
+        gen.createTrivialCube(metal.baseBlock);
+        gen.createTrivialCube(metal.oreBlock);
+        gen.createTrivialCube(metal.deepslateOreBlock);
     }
 
 }
