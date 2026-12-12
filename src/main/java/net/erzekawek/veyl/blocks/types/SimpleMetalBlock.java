@@ -27,8 +27,8 @@ public class SimpleMetalBlock {
 
         metalItem = UnifiedRegistry.registerItem(modid, name + "_ingot");
 
-        oreBlock = UnifiedRegistry.registerBlock(modid, name + "_ore", settings -> new Block(ReadyBehaviours.applyStoneSettings().mapColor(mapColor)));
-        deepslateOreBlock = UnifiedRegistry.registerBlock(modid, "deepslate_" + name + "_ore", settings -> new Block(ReadyBehaviours.applyDeepslateSettings().mapColor(mapColor)));
+        oreBlock = UnifiedRegistry.registerBlock(modid, name + "_ore", settings -> new Block(ReadyBehaviours.applyStoneSettings(settings).mapColor(mapColor)));
+        deepslateOreBlock = UnifiedRegistry.registerBlock(modid, "deepslate_" + name + "_ore", settings -> new Block(ReadyBehaviours.applyDeepslateSettings(settings).mapColor(mapColor)));
         baseBlock = UnifiedRegistry.registerBlock(modid, name + "_block", settings -> new Block(props));
 
         blocks = Arrays.asList(
