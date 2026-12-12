@@ -9,6 +9,7 @@ import net.minecraft.world.level.material.MapColor;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Supplier;
 
 public class SimpleMetalBlock {
 
@@ -21,18 +22,18 @@ public class SimpleMetalBlock {
     private final MapColor mapColor;
 
 
-    public SimpleMetalBlock(String modid, String name, BlockBehaviour.Properties props, MapColor mapColor) {
+    public SimpleMetalBlock(String modid, String name, Supplier<BlockBehaviour.Properties> props, MapColor mapColor) {
         this.metalName = name;
         this.mapColor = mapColor;
 
         metalItem = UnifiedRegistry.registerItem(modid, name + "_ingot");
 
-        oreBlock = UnifiedRegistry.registerBlock(modid, name + "_ore", settings -> new Block(ReadyBehaviours.applyStoneSettings(settings).mapColor(mapColor)));
-        deepslateOreBlock = UnifiedRegistry.registerBlock(modid, "deepslate_" + name + "_ore", settings -> new Block(ReadyBehaviours.applyDeepslateSettings(settings).mapColor(mapColor)));
-        baseBlock = UnifiedRegistry.registerBlock(modid, name + "_block", settings -> new Block(props));
+        oreBlock = UnifiedRegistry.registerBlock(modid, name + "_ore",
+                settings -> new Block(ReadyBehaviours.applyStoneSettings(settings).mapColor(mapColor)));
+        deepslateOreBlock = UnifiedRegistry.registerBlock(modid, "deepslate_" + name + "_ore",
+                settings -> new Block(ReadyBehaviours.applyDeepslateSettings(settings).mapColor(mapColor)));
+        baseBlock = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_block", props, Block::new);
 
-        blocks = Arrays.asList(
-                oreBlock, deepslateOreBlock, baseBlock
-        );
+        blocks = Arrays.asList(oreBlock, deepslateOreBlock, baseBlock);
     }
 }

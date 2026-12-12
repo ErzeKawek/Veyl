@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class UnifiedRegistry {
 
@@ -31,8 +32,12 @@ public class UnifiedRegistry {
         return registerBlock(modid, name, factory, true);
     }
 
+    public static Block registerBlock(String modid, String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties settings) {
+        return registerBlock(modid, name, factory, settings, true);
+    }
+
     public static Block registerBlock(String modid, String name, Function<BlockBehaviour.Properties, Block> factory, boolean hasItem) {
-        return registerBlock(modid, name, factory, BlockBehaviour.Properties.of().setId(BlockBehaviour.Properties.of().blockId()), hasItem);
+        return registerBlock(modid, name, factory, BlockBehaviour.Properties.of(), hasItem);
     }
 
     private static Block registerBlock(
@@ -82,6 +87,10 @@ public class UnifiedRegistry {
         Block block = factory.apply(BlockBehaviour.Properties.of().setId(id.block()));
         registerItem(id.item(), itemFactory.apply(block, id));
         return Registry.register(BuiltInRegistries.BLOCK, id.block(), block);
+    }
+
+    public static Block registerBlockWithSepProps(String modid, String name, Supplier<BlockBehaviour.Properties> props, Function<BlockBehaviour.Properties, Block> factory) {
+        return UnifiedRegistry.registerBlock(modid, name, factory, props.get());
     }
 
 
