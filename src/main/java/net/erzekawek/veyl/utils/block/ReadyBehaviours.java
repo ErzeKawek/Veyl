@@ -26,8 +26,8 @@ public class ReadyBehaviours {
                 .setId(settings.blockId());
     }
 
-    public static BlockBehaviour.Properties applyStoneSettings() {
-        return BlockBehaviour.Properties.of()
+    public static BlockBehaviour.Properties applyStoneSettings(BlockBehaviour.Properties settings) {
+        return settings
                 .instrument(NoteBlockInstrument.BASEDRUM)
                 .requiresCorrectToolForDrops()
                 .strength(1.5F, 6.0F)
@@ -35,8 +35,8 @@ public class ReadyBehaviours {
                 .setId(BlockBehaviour.Properties.of().blockId());
     }
 
-    public static BlockBehaviour.Properties applyDeepslateSettings() {
-        return BlockBehaviour.Properties.of()
+    public static BlockBehaviour.Properties applyDeepslateSettings(BlockBehaviour.Properties settings) {
+        return settings
                 .instrument(NoteBlockInstrument.BASEDRUM)
                 .requiresCorrectToolForDrops()
                 .strength(3F, 9.0F)

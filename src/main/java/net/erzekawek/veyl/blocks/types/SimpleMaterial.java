@@ -33,34 +33,32 @@ public class SimpleMaterial {
     public final Block button;
     public final Block pressurePlate;
     public final List<Block> blocks;
-    private final MapColor mapColor;
 
 
-    public SimpleMaterial(String modid, String name, MapColor mapColor) {
+    public SimpleMaterial(String modid, String name, MapColor mapColor, Properties props) {
         this.materialName = name;
-        this.mapColor = mapColor;
 
-        baseBlock = UnifiedRegistry.registerBlock(modid, materialName, settings -> new Block(applySettings(settings)));
-        baseStairs = UnifiedRegistry.registerBlock(modid, materialName + "_stairs", settings -> new StairBlock(baseBlock.defaultBlockState(), applySettings(settings)));
-        baseSlab = UnifiedRegistry.registerBlock(modid, materialName + "_slab", settings -> new SlabBlock(applySettings(settings)));
-        baseWall = UnifiedRegistry.registerBlock(modid, materialName + "_wall", settings -> new WallBlock(applySettings(settings)));
+        baseBlock = UnifiedRegistry.registerBlock(modid, materialName, settings -> new Block(props));
+        baseStairs = UnifiedRegistry.registerBlock(modid, materialName + "_stairs", settings -> new StairBlock(baseBlock.defaultBlockState(), props));
+        baseSlab = UnifiedRegistry.registerBlock(modid, materialName + "_slab", settings -> new SlabBlock(props));
+        baseWall = UnifiedRegistry.registerBlock(modid, materialName + "_wall", settings -> new WallBlock(props));
 
-        bricks = UnifiedRegistry.registerBlock(modid, materialName + "_bricks", settings -> new Block(applySettings(settings)));
-        brickStairs = UnifiedRegistry.registerBlock(modid, materialName + "_brick_stairs", settings -> new StairBlock(bricks.defaultBlockState(), applySettings(settings)));
-        brickSlab = UnifiedRegistry.registerBlock(modid, materialName + "_brick_slab", settings -> new SlabBlock(applySettings(settings)));
-        brickWall = UnifiedRegistry.registerBlock(modid, materialName + "_brick_wall", settings -> new WallBlock(applySettings(settings)));
+        bricks = UnifiedRegistry.registerBlock(modid, materialName + "_bricks", settings -> new Block(props));
+        brickStairs = UnifiedRegistry.registerBlock(modid, materialName + "_brick_stairs", settings -> new StairBlock(bricks.defaultBlockState(), props));
+        brickSlab = UnifiedRegistry.registerBlock(modid, materialName + "_brick_slab", settings -> new SlabBlock(props));
+        brickWall = UnifiedRegistry.registerBlock(modid, materialName + "_brick_wall", settings -> new WallBlock(props));
 
-        polished = UnifiedRegistry.registerBlock(modid, materialName + "_polished", settings -> new Block(applySettings(settings)));
-        polishedStairs = UnifiedRegistry.registerBlock(modid, materialName + "_polished_stairs", settings -> new StairBlock(polished.defaultBlockState(), applySettings(settings)));
-        polishedSlab = UnifiedRegistry.registerBlock(modid, materialName + "_polished_slab", settings -> new SlabBlock(applySettings(settings)));
-        polishedWall = UnifiedRegistry.registerBlock(modid, materialName + "_polished_wall", settings -> new WallBlock(applySettings(settings)));
+        polished = UnifiedRegistry.registerBlock(modid, materialName + "_polished", settings -> new Block(props));
+        polishedStairs = UnifiedRegistry.registerBlock(modid, materialName + "_polished_stairs", settings -> new StairBlock(polished.defaultBlockState(), props));
+        polishedSlab = UnifiedRegistry.registerBlock(modid, materialName + "_polished_slab", settings -> new SlabBlock(props));
+        polishedWall = UnifiedRegistry.registerBlock(modid, materialName + "_polished_wall", settings -> new WallBlock(props));
 
-        tiles = UnifiedRegistry.registerBlock(modid, materialName + "_tiles", settings -> new Block(applySettings(settings)));
-        tileStairs = UnifiedRegistry.registerBlock(modid, materialName + "_tile_stairs", settings -> new StairBlock(tiles.defaultBlockState(), applySettings(settings)));
-        tileSlab = UnifiedRegistry.registerBlock(modid, materialName + "_tile_slab", settings -> new SlabBlock(applySettings(settings)));
-        tileWall = UnifiedRegistry.registerBlock(modid, materialName + "_tile_wall", settings -> new WallBlock(applySettings(settings)));
+        tiles = UnifiedRegistry.registerBlock(modid, materialName + "_tiles", settings -> new Block(props));
+        tileStairs = UnifiedRegistry.registerBlock(modid, materialName + "_tile_stairs", settings -> new StairBlock(tiles.defaultBlockState(), props));
+        tileSlab = UnifiedRegistry.registerBlock(modid, materialName + "_tile_slab", settings -> new SlabBlock(props));
+        tileWall = UnifiedRegistry.registerBlock(modid, materialName + "_tile_wall", settings -> new WallBlock(props));
 
-        pillar = UnifiedRegistry.registerBlock(modid, materialName + "_pillar", settings -> new RotatedPillarBlock(applySettings(settings)));
+        pillar = UnifiedRegistry.registerBlock(modid, materialName + "_pillar", settings -> new RotatedPillarBlock(props));
         button = UnifiedRegistry.registerBlock(modid, materialName + "_button", settings -> new ButtonBlock(
                 BlockSetType.POLISHED_BLACKSTONE,
                 30,
@@ -78,10 +76,5 @@ public class SimpleMaterial {
                 brickSlab, brickWall, polished, polishedStairs, polishedSlab, polishedWall, tiles,
                 tileStairs, tileSlab, tileWall, pillar, button, pressurePlate);
     }
-
-    public Properties applySettings(Properties settings) {
-        return settings.instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
-                .strength(3.0F, 9.0F)
-                .mapColor(this.mapColor);
-    }
+    
 }

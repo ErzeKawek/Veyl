@@ -44,12 +44,42 @@ public final class ConnectedTextures {
     /** For a face: the neighbour directions next to its top, right, bottom, left edge (seen from outside). */
     private static Direction[] edgeOrder(Direction face) {
         return switch (face) {
-            case UP -> new Direction[] {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
-            case DOWN -> new Direction[] {Direction.SOUTH, Direction.EAST, Direction.NORTH, Direction.WEST};
-            case NORTH -> new Direction[] {Direction.UP, Direction.WEST, Direction.DOWN, Direction.EAST};
-            case SOUTH -> new Direction[] {Direction.UP, Direction.EAST, Direction.DOWN, Direction.WEST};
-            case EAST -> new Direction[] {Direction.UP, Direction.NORTH, Direction.DOWN, Direction.SOUTH};
-            case WEST -> new Direction[] {Direction.UP, Direction.SOUTH, Direction.DOWN, Direction.NORTH};
+            case UP -> new Direction[] {
+                    Direction.NORTH,
+                    Direction.EAST,
+                    Direction.SOUTH,
+                    Direction.WEST
+            };
+            case DOWN -> new Direction[] {
+                    Direction.SOUTH,
+                    Direction.EAST,
+                    Direction.NORTH,
+                    Direction.WEST
+            };
+            case NORTH -> new Direction[] {
+                    Direction.UP,
+                    Direction.WEST,
+                    Direction.DOWN,
+                    Direction.EAST
+            };
+            case SOUTH -> new Direction[] {
+                    Direction.UP,
+                    Direction.EAST,
+                    Direction.DOWN,
+                    Direction.WEST
+            };
+            case EAST -> new Direction[] {
+                    Direction.UP,
+                    Direction.NORTH,
+                    Direction.DOWN,
+                    Direction.SOUTH
+            };
+            case WEST -> new Direction[] {
+                    Direction.UP,
+                    Direction.SOUTH,
+                    Direction.DOWN,
+                    Direction.NORTH}
+            ;
         };
     }
 
