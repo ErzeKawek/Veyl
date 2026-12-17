@@ -1,5 +1,6 @@
 package net.erzekawek.veyl.utils.registry;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,6 +18,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -166,6 +168,10 @@ public class UnifiedRegistry {
         var entity = entityBuilder.build(key);
         Registry.register(BuiltInRegistries.ENTITY_TYPE, key, entity);
         return entity;
+    }
+
+    public static <F extends Feature> MapCodec<F> registerFeature(String modid, String name, MapCodec<F> codec) {
+        return Registry.register(BuiltInRegistries.FEATURE_TYPE,Identifier.fromNamespaceAndPath(modid, name), codec);
     }
 
     public static void initialize() {
