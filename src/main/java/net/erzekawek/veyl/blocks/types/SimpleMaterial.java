@@ -39,27 +39,27 @@ public class SimpleMaterial {
     public SimpleMaterial(String modid, String name, MapColor mapColor, Supplier<BlockBehaviour.Properties> props) {
         this.materialName = name;
 
-        this.baseBlock = UnifiedRegistry.registerBlockWithSepProps(modid, name, props, Block::new);
-        this.baseStairs = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_stairs", props, settings -> new StairBlock(this.baseBlock.defaultBlockState(), settings));
-        this.baseSlab = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_slab", props, SlabBlock::new);
-        this.baseWall = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_wall", props, WallBlock::new);
+        this.baseBlock = UnifiedRegistry.registerBlock(modid, name, props, Block::new);
+        this.baseStairs = UnifiedRegistry.registerBlock(modid, name + "_stairs", props, settings -> new StairBlock(this.baseBlock.defaultBlockState(), settings));
+        this.baseSlab = UnifiedRegistry.registerBlock(modid, name + "_slab", props, SlabBlock::new);
+        this.baseWall = UnifiedRegistry.registerBlock(modid, name + "_wall", props, WallBlock::new);
 
-        this.bricks = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_bricks", props, Block::new);
-        this.brickStairs = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_brick_stairs", props, settings -> new StairBlock(this.bricks.defaultBlockState(), settings));
-        this.brickSlab = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_brick_slab", props, SlabBlock::new);
-        this.brickWall = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_brick_wall", props, WallBlock::new);
+        this.bricks = UnifiedRegistry.registerBlock(modid, name + "_bricks", props, Block::new);
+        this.brickStairs = UnifiedRegistry.registerBlock(modid, name + "_brick_stairs", props, settings -> new StairBlock(this.bricks.defaultBlockState(), settings));
+        this.brickSlab = UnifiedRegistry.registerBlock(modid, name + "_brick_slab", props, SlabBlock::new);
+        this.brickWall = UnifiedRegistry.registerBlock(modid, name + "_brick_wall", props, WallBlock::new);
 
-        this.polished = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_polished", props, Block::new);
-        this.polishedStairs = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_polished_stairs", props, settings -> new StairBlock(this.polished.defaultBlockState(), settings));
-        this.polishedSlab = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_polished_slab", props, SlabBlock::new);
-        this.polishedWall = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_polished_wall", props, WallBlock::new);
+        this.polished = UnifiedRegistry.registerBlock(modid, name + "_polished", props, Block::new);
+        this.polishedStairs = UnifiedRegistry.registerBlock(modid, name + "_polished_stairs", props, settings -> new StairBlock(this.polished.defaultBlockState(), settings));
+        this.polishedSlab = UnifiedRegistry.registerBlock(modid, name + "_polished_slab", props, SlabBlock::new);
+        this.polishedWall = UnifiedRegistry.registerBlock(modid, name + "_polished_wall", props, WallBlock::new);
 
-        this.tiles = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_tiles", props, Block::new);
-        this.tileStairs = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_tile_stairs", props, settings -> new StairBlock(this.tiles.defaultBlockState(), settings));
-        this.tileSlab = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_tile_slab", props, SlabBlock::new);
-        this.tileWall = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_tile_wall", props, WallBlock::new);
+        this.tiles = UnifiedRegistry.registerBlock(modid, name + "_tiles", props, Block::new);
+        this.tileStairs = UnifiedRegistry.registerBlock(modid, name + "_tile_stairs", props, settings -> new StairBlock(this.tiles.defaultBlockState(), settings));
+        this.tileSlab = UnifiedRegistry.registerBlock(modid, name + "_tile_slab", props, SlabBlock::new);
+        this.tileWall = UnifiedRegistry.registerBlock(modid, name + "_tile_wall", props, WallBlock::new);
 
-        this.pillar = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_pillar", props, RotatedPillarBlock::new);
+        this.pillar = UnifiedRegistry.registerBlock(modid, name + "_pillar", props, RotatedPillarBlock::new);
 
         this.button = UnifiedRegistry.registerBlock(modid, name + "_button",
                 settings -> new ButtonBlock(BlockSetType.POLISHED_BLACKSTONE, 30, settings),

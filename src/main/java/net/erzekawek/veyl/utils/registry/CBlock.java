@@ -6,7 +6,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.Vec3;
@@ -32,7 +32,7 @@ public class CBlock {
                 BlockBehaviour.Properties.of()
                         .noCollision()
                         .instabreak()
-                        .sound(SoundType.GRASS)
+                        .sound(BlockSoundSets.GRASS)
                         .offsetType(BlockBehaviour.OffsetType.XZ)
                         .pushReaction(PushReaction.POPPED)
                         .setId(settings.blockId())));
@@ -41,7 +41,7 @@ public class CBlock {
     public static Block makeLight(String modid, String name, int light) {
         return UnifiedRegistry.registerBlock(modid, name, settings -> new Block(BlockBehaviour.Properties.of()
                 .strength(-1, 3600000)
-                .sound(SoundType.STONE)
+                .sound(BlockSoundSets.STONE)
                 .lightLevel(blockState -> light)
                 .noLootTable()
                 .noOcclusion()
@@ -51,7 +51,7 @@ public class CBlock {
     public static Block makeUnbreakable(String modid, String name, int light) {
         return UnifiedRegistry.registerBlock(modid, name, settings -> new Block(BlockBehaviour.Properties.of()
                 .strength(-1, 3600000)
-                .sound(SoundType.STONE)
+                .sound(BlockSoundSets.STONE)
                 .lightLevel(blockState -> light)
                 .noLootTable()
                 .noOcclusion()

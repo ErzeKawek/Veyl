@@ -42,17 +42,17 @@ public class CopperlikeMetal {
         oreBlock = UnifiedRegistry.registerBlock(modid, name + "_ore", settings -> new Block(ReadyBehaviours.applyStoneSettings(settings).mapColor(mapColor)));
         deepslateOreBlock = UnifiedRegistry.registerBlock(modid, "deepslate_" + name + "_ore", settings -> new Block(ReadyBehaviours.applyDeepslateSettings(settings).mapColor(mapColor)));
 
-        baseBlock = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_block", props, Block::new);
-        cutBlock = UnifiedRegistry.registerBlockWithSepProps(modid, "cut_" + name + "_block", props, Block::new);
-        cutStairs = UnifiedRegistry.registerBlockWithSepProps(modid, "cut_" + name + "_stairs", props, settings -> new StairBlock(cutBlock.defaultBlockState(), settings));
-        cutSlab = UnifiedRegistry.registerBlockWithSepProps(modid, "cut_" + name + "_slab", props, SlabBlock::new);
-        chiseledBlock = UnifiedRegistry.registerBlockWithSepProps(modid, "chiseled_" + name, props, Block::new);
-        bars = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_bars", props, IronBarsBlock::new);
-        door = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_door", props, settings -> new DoorBlock(BlockSetType.IRON, settings));
-        trapdoor = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_trapdoor", props, settings -> new TrapDoorBlock(BlockSetType.IRON, settings));
-        grateBlock = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_grate", props, WaterloggedTransparentBlock::new);
-        chains = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_chains", props, ChainBlock::new);
-        bulb = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_bulb", props, CopperBulbBlock::new);
+        baseBlock = UnifiedRegistry.registerBlock(modid, name + "_block", props, Block::new);
+        cutBlock = UnifiedRegistry.registerBlock(modid, "cut_" + name + "_block", props, Block::new);
+        cutStairs = UnifiedRegistry.registerBlock(modid, "cut_" + name + "_stairs", props, settings -> new StairBlock(cutBlock.defaultBlockState(), settings));
+        cutSlab = UnifiedRegistry.registerBlock(modid, "cut_" + name + "_slab", props, SlabBlock::new);
+        chiseledBlock = UnifiedRegistry.registerBlock(modid, "chiseled_" + name, props, Block::new);
+        bars = UnifiedRegistry.registerBlock(modid, name + "_bars", props, IronBarsBlock::new);
+        door = UnifiedRegistry.registerBlock(modid, name + "_door", props, settings -> new DoorBlock(BlockSetType.IRON, settings));
+        trapdoor = UnifiedRegistry.registerBlock(modid, name + "_trapdoor", props, settings -> new TrapDoorBlock(BlockSetType.IRON, settings));
+        grateBlock = UnifiedRegistry.registerBlock(modid, name + "_grate", props, WaterloggedTransparentBlock::new);
+        chains = UnifiedRegistry.registerBlock(modid, name + "_chains", props, ChainBlock::new);
+        bulb = UnifiedRegistry.registerBlock(modid, name + "_bulb", props, CopperBulbBlock::new);
 
         blocks = Arrays.asList(
                 oreBlock,

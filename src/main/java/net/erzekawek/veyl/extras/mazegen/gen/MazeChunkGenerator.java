@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
@@ -30,6 +31,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.BiConsumer;
 
 /** Generates mazes */
 public final class MazeChunkGenerator extends ChunkGenerator {
@@ -47,8 +49,7 @@ public final class MazeChunkGenerator extends ChunkGenerator {
 
     private final MazeSettings settings;
 
-    public MazeChunkGenerator(BiomeSource biomes, Identifier group, int cellSize, int regionSize, int baseY,
-                              long seed, float multiChance, float gateChance) {
+    public MazeChunkGenerator(BiomeSource biomes, Identifier group, int cellSize, int regionSize, int baseY, long seed, float multiChance, float gateChance) {
         super(biomes);
         this.settings = new MazeSettings(cellSize, regionSize, baseY, seed, multiChance, gateChance, group);
     }
@@ -57,7 +58,7 @@ public final class MazeChunkGenerator extends ChunkGenerator {
     protected MapCodec<? extends ChunkGenerator> codec() { return CODEC; }
 
     @Override
-    public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState randomState, StructureManager structureManager, BiomeManager biomeManager, @Nullable WorldGenRegion carverBiomeRegion, Set<Holder<Biome>> possibleBiomes) {
+    public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState randomState, StructureManager structureManager, @Nullable WorldGenRegion carverBiomeRegion, Set<Holder<Biome>> possibleBiomes) {
         generateMaze(chunk);
         return CompletableFuture.completedFuture(chunk);
     }
@@ -126,18 +127,23 @@ public final class MazeChunkGenerator extends ChunkGenerator {
 
     }
 
-    @Override public int getGenDepth() {
+    @Override
+    public int getGenDepth() {
         return 384;
     }
-    @Override public int getSeaLevel() {
+
+    @Override
+    public int getSeaLevel() {
         return -63;
     }
-    @Override public int getMinY() {
+
+    @Override
+    public int getMinY() {
         return 0;
     }
 
     @Override
-    public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState randomState) {
+    public int getFirstOccupiedHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState randomState) {
         return settings.baseY();
     }
 
@@ -145,12 +151,12 @@ public final class MazeChunkGenerator extends ChunkGenerator {
     public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor level, RandomState randomState) {
         BlockState[] air = new BlockState[level.getHeight()];
         Arrays.fill(air, Blocks.AIR.defaultBlockState());
-        return new NoiseColumn(level.getMinY(), air);
+        return new NoiseColumn(level.getMinY(), air.length);
     }
 
     @Override
-    public void addDebugScreenInfo(List<String> result, RandomState randomState, BlockPos feetPos, SamplerContext samplerContext) {
+    public void addDebugScreenInfo(BiConsumer<String, String> result, RandomState randomState, BlockPos feetPos, SamplerContext samplerContext) {
         int cs = settings.cellSize();
-        result.add("Maze cell: " + Math.floorDiv(feetPos.getX(), cs) + ", " + Math.floorDiv(feetPos.getZ(), cs));
+        result.accept("Maze cell: " + Math.floorDiv(feetPos.getX(), cs) + ", " + Math.floorDiv(feetPos.getZ(), cs), "s");
     }
 }

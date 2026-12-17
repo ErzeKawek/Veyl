@@ -19,7 +19,7 @@ public class ConfigurableStorageBlock extends BaseEntityBlock {
 
     public ConfigurableStorageBlock(int slots, Properties properties) {
         super(properties);
-        this.slots = Mth.clamp(slots, 1, 54);
+        this.slots = Math.clamp(slots, 1, 54);
     }
 
     public int slots() { return slots; }

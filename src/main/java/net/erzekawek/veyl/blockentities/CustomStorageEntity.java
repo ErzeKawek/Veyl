@@ -33,19 +33,24 @@ public class CustomStorageEntity extends BaseContainerBlockEntity {
         return state.getBlock() instanceof ConfigurableStorageBlock b ? b.slots() : 27;
     }
 
-    @Override protected Component getDefaultName() {
+    @Override
+    protected Component getDefaultName() {
         return Component.translatable(getBlockState().getBlock().getDescriptionId());
     }
-    @Override protected NonNullList<ItemStack> getItems() {
+
+    @Override
+    protected NonNullList<ItemStack> getItems() {
         return items;
     }
-    @Override protected void setItems(NonNullList<ItemStack> items) {
+
+    @Override
+    protected void setItems(NonNullList<ItemStack> items) {
         this.items = items;
     }
 
     @Override
     protected AbstractContainerMenu createMenu(int id, Inventory inventory) {
-        int rows = Mth.clamp((items.size() + 8) / 9, 1, 6);
+        int rows = Math.clamp((items.size() + 8) / 9, 1, 6);
         MenuType<ChestMenu> menuType = switch (rows) {
             case 1 -> MenuType.GENERIC_9x1; case 2 -> MenuType.GENERIC_9x2; case 3 -> MenuType.GENERIC_9x3;
             case 4 -> MenuType.GENERIC_9x4; case 5 -> MenuType.GENERIC_9x5; default -> MenuType.GENERIC_9x6;
@@ -53,39 +58,57 @@ public class CustomStorageEntity extends BaseContainerBlockEntity {
         return new ChestMenu(menuType, id, inventory, new LimitedContainer(this, rows * 9), rows);
     }
 
-    @Override public int getContainerSize() {
+    @Override
+    public int getContainerSize() {
         return items.size();
     }
-    @Override public boolean isEmpty() {
+
+    @Override
+    public boolean isEmpty() {
         for (ItemStack s : items) if (!s.isEmpty()) return false; return true;
     }
-    @Override public ItemStack getItem(int slot) {
+
+    @Override
+    public ItemStack getItem(int slot) {
         return items.get(slot);
     }
-    @Override public ItemStack removeItem(int slot, int amount) {
+
+    @Override
+    public ItemStack removeItem(int slot, int amount) {
         ItemStack r = ContainerHelper.removeItem(items, slot, amount);
         if (!r.isEmpty()) setChanged();
         return r;
     }
-    @Override public ItemStack removeItemNoUpdate(int slot) {
+
+    @Override
+    public ItemStack removeItemNoUpdate(int slot) {
         return ContainerHelper.takeItem(items, slot);
     }
-    @Override public void setItem(int slot, ItemStack stack) {
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
         items.set(slot, stack); setChanged();
     }
-    @Override public boolean stillValid(Player player) {
+
+    @Override
+    public boolean stillValid(Player player) {
         return Container.stillValidBlockEntity(this, player);
     }
-    @Override public void clearContent() {
+
+    @Override
+    public void clearContent() {
         items.clear();
     }
 
-    @Override protected void loadAdditional(ValueInput input) {
+    @Override
+    protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         items = NonNullList.withSize(slotCount(getBlockState()), ItemStack.EMPTY);
         ContainerHelper.loadAllItems(input, items);
     }
-    @Override protected void saveAdditional(ValueOutput output) {
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         ContainerHelper.saveAllItems(output, items);
     }

@@ -1,5 +1,8 @@
 package net.erzekawek.veyl.utils.registry;
 
+import com.mojang.serialization.MapCodec;
+import net.erzekawek.veyl.Veyl;
+import net.fabricmc.fabric.api.biome.v1.TheEndBiomes;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,6 +20,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.levelgen.feature.Feature;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -89,10 +93,9 @@ public class UnifiedRegistry {
         return Registry.register(BuiltInRegistries.BLOCK, id.block(), block);
     }
 
-    public static Block registerBlockWithSepProps(String modid, String name, Supplier<BlockBehaviour.Properties> props, Function<BlockBehaviour.Properties, Block> factory) {
+    public static Block registerBlock(String modid, String name, Supplier<BlockBehaviour.Properties> props, Function<BlockBehaviour.Properties, Block> factory) {
         return UnifiedRegistry.registerBlock(modid, name, factory, props.get());
     }
-
 
     public static Item registerItem(String modid, String itemName) {
         return registerItem(modid, itemName, new Item.Properties());
@@ -166,6 +169,10 @@ public class UnifiedRegistry {
         var entity = entityBuilder.build(key);
         Registry.register(BuiltInRegistries.ENTITY_TYPE, key, entity);
         return entity;
+    }
+
+    public static <F extends Feature> MapCodec<F> registerFeature(String modid, String name, MapCodec<F> codec) {
+        return Registry.register(BuiltInRegistries.FEATURE_TYPE, Identifier.fromNamespaceAndPath(modid, name), codec);
     }
 
     public static void initialize() {

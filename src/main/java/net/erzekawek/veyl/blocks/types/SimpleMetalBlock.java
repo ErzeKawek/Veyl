@@ -32,7 +32,7 @@ public class SimpleMetalBlock {
                 settings -> new Block(ReadyBehaviours.applyStoneSettings(settings).mapColor(mapColor)));
         deepslateOreBlock = UnifiedRegistry.registerBlock(modid, "deepslate_" + name + "_ore",
                 settings -> new Block(ReadyBehaviours.applyDeepslateSettings(settings).mapColor(mapColor)));
-        baseBlock = UnifiedRegistry.registerBlockWithSepProps(modid, name + "_block", props, Block::new);
+        baseBlock = UnifiedRegistry.registerBlock(modid, name + "_block", props, Block::new);
 
         blocks = Arrays.asList(oreBlock, deepslateOreBlock, baseBlock);
     }
